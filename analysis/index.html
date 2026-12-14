@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>农用地土壤重金属污染溯源与生态风险评价 · NB-skill 工作流实证</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --ink-2:#4a4a4a; --ink-3:#767676;
+    --line:#d8dde3; --line-strong:#1a1a1a;
+    --bg:#fbfbfa; --panel:#ffffff;
+    --accent:#1f5c8b; --accent-soft:#eef4f9;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Source Han Serif SC","Noto Serif SC","Songti SC",Georgia,serif;
+    font-size:16.5px; line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px; margin:0 auto; padding:56px 28px 96px}
+
+  /* ---------- 页眉 ---------- */
+  header.top{border-bottom:2.5px solid var(--line-strong); padding-bottom:22px; margin-bottom:8px}
+  .kicker{
+    font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;
+    font-size:12.5px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--accent); margin-bottom:14px; font-weight:600;
+  }
+  h1{
+    font-size:29px; line-height:1.4; margin:0 0 16px; font-weight:700;
+    letter-spacing:.01em;
+  }
+  .meta{
+    font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;
+    font-size:13.5px; color:var(--ink-3); line-height:2;
+  }
+  .meta b{color:var(--ink-2); font-weight:600}
+
+  /* ---------- 摘要 ---------- */
+  .abstract{
+    background:var(--panel); border:1px solid var(--line);
+    border-left:3px solid var(--accent);
+    padding:22px 24px; margin:30px 0 40px;
+    font-size:15px; line-height:1.95; color:var(--ink-2);
+  }
+  .abstract .lab{
+    font-family:system-ui,sans-serif; font-size:12px; font-weight:700;
+    letter-spacing:.1em; color:var(--accent); display:block; margin-bottom:8px;
+  }
+  .abstract p{margin:0 0 10px}
+  .abstract p:last-child{margin-bottom:0}
+  .abstract .kw{
+    font-family:system-ui,sans-serif; font-size:13px; color:var(--ink-3);
+    margin-top:14px; padding-top:12px; border-top:1px dashed var(--line);
+  }
+
+  /* ---------- 标题层级 ---------- */
+  h2{
+    font-size:21px; margin:52px 0 16px; padding-bottom:8px; font-weight:700;
+    border-bottom:1px solid var(--line-strong);
+  }
+  h2 .num{color:var(--accent); margin-right:10px; font-family:system-ui,sans-serif; font-size:18px}
+  h3{font-size:17.5px; margin:32px 0 10px; font-weight:600; color:var(--ink)}
+  h3 .num{color:var(--ink-3); margin-right:8px; font-family:system-ui,sans-serif; font-size:15px}
+  p{margin:0 0 14px}
+  em{font-style:normal; background:linear-gradient(transparent 62%, #fdf0c8 62%); padding:0 1px}
+
+  /* ---------- 提示条 ---------- */
+  .warn{
+    font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;
+    font-size:14px; line-height:1.8;
+    background:#fff8e8; border:1px solid #f0d9a8; border-left:3px solid #d99b1e;
+    padding:14px 18px; margin:22px 0; color:#5c4711; border-radius:0 4px 4px 0;
+  }
+  .warn b{color:#8a6a10}
+  .note{
+    font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;
+    font-size:14px; line-height:1.8;
+    background:var(--accent-soft); border-left:3px solid var(--accent);
+    padding:14px 18px; margin:22px 0; color:#1d3f5a; border-radius:0 4px 4px 0;
+  }
+
+  /* ---------- 三线表 ---------- */
+  .tbl-wrap{overflow-x:auto; margin:20px 0 8px}
+  table.three{
+    border-collapse:collapse; width:100%;
+    font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;
+    font-size:13.5px; background:var(--panel);
+  }
+  table.three caption{
+    caption-side:top; text-align:left; font-size:13.5px; color:var(--ink-2);
+    padding-bottom:8px; font-family:system-ui,sans-serif;
+  }
+  table.three caption b{color:var(--ink); font-weight:700}
+  table.three thead th{
+    border-top:1.6px solid var(--line-strong);
+    border-bottom:1px solid var(--line-strong);
+    padding:8px 10px; text-align:center; font-weight:600; white-space:nowrap;
+  }
+  table.three tbody td{
+    padding:7px 10px; text-align:center; border-bottom:1px solid #eceff2;
+    font-variant-numeric:tabular-nums;
+  }
+  table.three tbody tr:last-child td{border-bottom:1.6px solid var(--line-strong)}
+  table.three td.l,table.three th.l{text-align:left}
+  table.three tbody tr:hover{background:#f7f9fb}
+  .sig{color:#b3261e; font-weight:600}
+  .ns{color:var(--ink-3)}
+
+  /* ---------- 图 ---------- */
+  figure{margin:26px 0 30px; text-align:center}
+  figure img{
+    max-width:100%; height:auto; border:1px solid var(--line);
+    background:#fff; padding:6px; border-radius:3px;
+  }
+  figcaption{
+    font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;
+    font-size:13px; color:var(--ink-2); margin-top:10px; line-height:1.7;
+    text-align:left;
+  }
+  figcaption b{color:var(--ink); font-weight:600}
+
+  /* ---------- 结论列表 ---------- */
+  ol.concl{padding-left:22px; margin:16px 0}
+  ol.concl li{margin-bottom:14px; padding-left:4px}
+  ol.concl li::marker{color:var(--accent); font-weight:700}
+
+  /* ---------- 代码 ---------- */
+  pre{
+    background:#1e242c; color:#e6edf3; padding:16px 18px; border-radius:5px;
+    overflow-x:auto; font-size:12.5px; line-height:1.7; margin:18px 0;
+    font-family:"Cascadia Code","SF Mono",Consolas,monospace;
+  }
+  code.inl{
+    font-family:"Cascadia Code",Consolas,monospace; font-size:13px;
+    background:#eef1f4; padding:1.5px 6px; border-radius:3px; color:#243b53;
+  }
+
+  /* ---------- 流程条 ---------- */
+  .flow{display:flex; flex-wrap:wrap; gap:8px; margin:22px 0}
+  .flow .step{
+    flex:1 1 150px; background:var(--panel); border:1px solid var(--line);
+    border-top:2.5px solid var(--accent); padding:12px 14px; border-radius:0 0 4px 4px;
+    font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif; font-size:13px; line-height:1.65;
+  }
+  .flow .step b{display:block; color:var(--accent); font-size:12px; letter-spacing:.06em; margin-bottom:4px}
+
+  /* ---------- 页脚 ---------- */
+  footer{
+    margin-top:64px; padding-top:22px; border-top:1px solid var(--line);
+    font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;
+    font-size:13px; color:var(--ink-3); line-height:1.9;
+  }
+  footer a{color:var(--accent); text-decoration:none; border-bottom:1px solid #b9d2e5}
+  footer a:hover{border-bottom-color:var(--accent)}
+
+  .back{
+    display:inline-block; margin-bottom:28px; font-family:system-ui,sans-serif;
+    font-size:13px; color:var(--ink-3); text-decoration:none;
+  }
+  .back:hover{color:var(--accent)}
+
+  @media (max-width:640px){
+    .wrap{padding:36px 18px 64px}
+    h1{font-size:23px}
+    h2{font-size:19px}
+    body{font-size:15.5px}
+    table.three{font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a class="back" href="../">&larr; 返回首页</a>
+
+<header class="top">
+  <div class="kicker">AI4S · 数据分析与可视化实践</div>
+  <h1>农用地土壤重金属污染溯源与生态风险评价<br>——基于自建 SKILL 的五阶段可复用工作流</h1>
+  <div class="meta">
+    <b>作者</b>　张永康（学号 2026303120505）· 华中农业大学资源与环境学院<br>
+    <b>技能</b>　<code class="inl">NB-skill</code> v1.0.0 &nbsp;|&nbsp; <b>数据</b>　NB-skill 内置模拟数据集（60 样本 × 8 元素 × 3 已知源）<br>
+    <b>运行环境</b>　R 4.5.3 (x86_64-w64-mingw32/ucrt) · ggplot2 4.0.5 · nnls 1.6 · spdep 1.4.2 &nbsp;|&nbsp; <b>日期</b>　2026-12-14
+  </div>
+</header>
+
+<div class="abstract">
+  <span class="lab">摘　要</span>
+  <p>针对农用地土壤重金属污染「查得出、说不清来源」的现实问题，本文把一条完整的分析链路沉淀为可复用的自定义 SKILL，并以该 SKILL 驱动完成从原始浓度表到可写进论文的结论的全过程。工作流固定为五阶段：数据预处理 → 污染与生态风险评价 → 受体模型源解析（PCA / APCS-MLR / PMF）→ 空间格局（Moran's I）→ 修复效果评价。</p>
+  <p>本研究区 60 个样点 8 种元素的结果显示：Cd 与 Cu 的均值单因子指数 Pi 超过 1（1.291、1.032），Cd 超标率最高（66.7%）；按 GB 15618-2018 判定，86.7% 样点属安全利用类、13.3% 属优先保护类；综合潜在生态风险指数 RI 均值 943.0，全部样点处于「较高」以上风险，Cd 与 Hg 是风险主导元素。源解析提取 3 个因子，PMF 对 3 个已知源谱的还原相关系数分别为 0.84、0.999、0.84，一一对应，验证通过（Q/Q<sub>exp</sub> = 1.79）。空间上 Pb、Cd、As、Cr 呈显著正自相关（P &lt; 0.05），存在成片分布。修复试验中石灰使有效态下降 35.7%、籽粒下降 31.5%，显著优于对照（P &lt; 0.001）。</p>
+  <p class="kw"><b>关键词</b>　土壤重金属；源解析；PMF；生态风险；可复用工作流；AI4S</p>
+</div>
+
+<div class="warn">
+  <b>数据性质声明（必须先读）</b>　本文所用数据为 <b>NB-skill 内置的模拟数据集</b>，按 3 个已知源谱叠加 8% 乘性噪声生成，<b>不是实测监测数据</b>。选用它的目的有二：一是跑通全流程、检验技能可用性；二是<b>因为真值已知，可以定量检验 PMF 能否还原真实源谱</b>——这是真实数据做不到的。文中所有结论只对本数据集成立，不代表任何具体地块。换成真实数据只需替换 3 个 CSV，流程与代码完全不变（见第 6 节）。
+</div>
+
+<h2><span class="num">1</span>研究背景与任务界定</h2>
+
+<p>农用地土壤重金属问题的实际难点不在「测定」，而在<b>测定之后说不清三件事</b>：污染到什么程度、来源各自占多少、修复有没有真效果。这三件事分别对应评价指数、受体模型与对照试验，方法都已成熟，但落到一份具体数据上时，取样口径、限值分档、背景值来源、因子数选择、对照设置——每一步都有容易出错的地方，换个地块又得重来一遍。</p>
+
+<p>因此本次任务不是「做一次分析」，而是<b>把这条链路固化成可复用的技能</b>，让下一次只需要换数据文件。任务界定如下：</p>
+
+<ul>
+  <li><b>输入</b>：采样点 × 元素浓度表（8 元素，mg/kg）、含 pH 与地类的元数据表、研究区实测背景值、修复对比试验数据。</li>
+  <li><b>输出</b>：17 张可追溯的结果表、8 张图、一份工作流摘要，以及可写进论文的结论句式与必须声明的限制。</li>
+  <li><b>硬约束</b>：限值必须按 GB 15618-2018 的 pH 分档与地类取值；Igeo/EF/RI 必须用研究区背景值；源解析的因子命名必须有外部证据；修复效果必须报对照。</li>
+</ul>
+
+<h2><span class="num">2</span>SKILL 的工作流设计</h2>
+
+<p>技能以「五阶段固定顺序 + 每阶段明确输入输出 + 6 条硬性规则」组织。设计上刻意做了三个取舍：</p>
+
+<div class="flow">
+  <div class="step"><b>阶段 1</b>预处理<br>单位核查、未检出处理、缺失、稳健 z 异常标记、元数据合并</div>
+  <div class="step"><b>阶段 2</b>评价<br>Pi、内梅罗、Igeo、EF、RI，GB 15618-2018 类别划分</div>
+  <div class="step"><b>阶段 3</b>源解析<br>相关矩阵、PCA、APCS-MLR、PMF 因子谱与贡献率</div>
+  <div class="step"><b>阶段 4</b>空间<br>全局 Moran's I、半变异函数、空间气泡图</div>
+  <div class="step"><b>阶段 5</b>修复<br>有效态降幅、籽粒降幅、与对照比较、产量影响</div>
+</div>
+
+<p><b>取舍一：异常值只标记、不删除。</b>稳健 z &gt; 3.5 的样本会被写进 <code class="inl">preprocess_outlier_flags.csv</code> 并计数，但不从主表剔除。原因是重金属的高值点往往正是污染热点，直接删掉等于把最关键的证据扔了。是否剔除交给使用者在看到标记后自己判断。</p>
+
+<p><b>取舍二：缺条件就报错，不用默认值糊过去。</b>缺背景值时，Igeo、EF、RI 三项直接跳过并打印明确提示，绝不套用全国均值——用全国均值算 Igeo 会系统性偏移，是这类分析里最常见的硬伤。同理，缺 pH 就不做 GB 类别划分，因为限值无法分档。</p>
+
+<p><b>取舍三：结论模板与证据强度分层写进 references。</b><code class="inl">references/04-conclusions.md</code> 里给出「结论想说的话 → 依据哪张表的哪一列」的对照表，以及强证据/需谨慎的分层。这让「结论只写数据能支撑的那一步」成为可执行的规则，而不是一句口号。</p>
+
+<h3><span class="num">2.1</span>六条硬性规则</h3>
+<ol class="concl">
+  <li><b>限值按 pH 分档、按地类取</b>，不能全表用一个数。表 1（筛选值）与表 3（管制值）以结构化 CSV 内置，来自标准原文。</li>
+  <li><b>Igeo、EF、RI 必须用研究区背景值</b>，不用全国均值。</li>
+  <li><b>类别划分 ≠ 农产品超标判定</b>。按标准 6.4 条，正式类别划定需结合农产品协同监测，单靠土壤浓度只能给出「原则上应采取什么措施」。</li>
+  <li><b>源解析的因子解释不能只靠载荷</b>。载荷 &gt; 0.5 只说明元素占比高，命名必须有本地企业清单、风向、同位素等外部证据；没有证据时写「因子 1（Cr-Ni 主导）」而不是「电镀源」。</li>
+  <li><b>PMF 的因子数与旋转不唯一</b>，必须报告 Q/Q<sub>exp</sub>、各元素 R²，并说明试过哪些 k。</li>
+  <li><b>修复效果不能只报降幅</b>，必须同时报对照变化、重复数、产量影响。</li>
+</ol>
+
+<h2><span class="num">3</span>调用 SKILL 完成分析</h2>
+
+<p>技能装到本地后，按 SKILL.md 给出的命令顺序调用。全部分析由技能自带的 <code class="inl">run_workflow.R</code> 驱动，未额外手写分析代码——这正是「调用技能」与「自己写脚本」的区别。</p>
+
+<pre># 0) 环境自检
+Rscript scripts/check_env.R
+
+# 1) 生成模拟数据（已知源谱，带真值）
+Rscript scripts/make_demo_data.R --outdir data/demo
+
+# 2) 跑五阶段全流程
+Rscript scripts/run_workflow.R --stage all \
+  --soil data/demo/soil.csv --meta data/demo/meta.csv \
+  --bg data/demo/background.csv --remediation data/demo/remediation.csv \
+  --outdir results --factors 3
+
+# 3) 源谱还原度验证（只有模拟数据能做这一步）
+Rscript scripts/validate_recovery.R \
+  --profiles results/tables/apportion_pmf_profiles.csv \
+  --g results/tables/apportion_pmf_contributions.csv \
+  --truth data/demo/truth_profiles.csv</pre>
+
+<div class="note">
+<b>运行记录</b>　环境自检：R 4.5.3、ggplot2、nnls、spdep 全部 OK。全流程耗时约 67 s，产出 17 张表 + 8 张图。第 4 阶段的半变异函数因 <code class="inl">gstat</code> 包在当前 UCRT 环境下加载异常而跳过（技能按设计打印 <code class="inl">gstat/sp not installed, semivariogram skipped</code> 并继续），Moran's I 部分正常完成。这一点在 5.4 节与第 7 节如实说明。
+</div>
+
+<h2><span class="num">4</span>结果</h2>
+
+<h3><span class="num">4.1</span>含量水平与污染评价</h3>
+
+<p>60 个样点 8 种元素的描述统计见下：Cd 均值 0.492 mg/kg、Cu 64.5 mg/kg、Zn 210.2 mg/kg 均处较高水平；Cr 与 Ni 变异系数最低（0.16、0.14），说明其空间分布相对均匀，更可能受成土母质控制。</p>
+
+<div class="tbl-wrap">
+<table class="three">
+<caption><b>表 1</b>　各元素含量统计与污染评价指标（n = 60）</caption>
+<thead>
+<tr><th class="l">元素</th><th>均值<br>(mg/kg)</th><th>中位数</th><th>CV</th><th>均值 Pi</th><th>超标率<br>(%)</th><th>均值 Igeo</th></tr>
+</thead>
+<tbody>
+<tr><td class="l">Cd</td><td>0.492</td><td>0.464</td><td>0.378</td><td><b>1.291</b></td><td><b>66.7</b></td><td>1.950</td></tr>
+<tr><td class="l">Hg</td><td>0.321</td><td>0.294</td><td>0.360</td><td>0.442</td><td>3.3</td><td>3.335</td></tr>
+<tr><td class="l">As</td><td>27.44</td><td>26.23</td><td>0.237</td><td>0.942</td><td>40.0</td><td>0.834</td></tr>
+<tr><td class="l">Pb</td><td>102.25</td><td>96.35</td><td>0.332</td><td>0.979</td><td>55.0</td><td>2.435</td></tr>
+<tr><td class="l">Cr</td><td>99.73</td><td>99.95</td><td>0.160</td><td>0.443</td><td>0.0</td><td>0.014</td></tr>
+<tr><td class="l">Cu</td><td>64.52</td><td>59.17</td><td>0.393</td><td><b>1.032</b></td><td><b>46.7</b></td><td>2.015</td></tr>
+<tr><td class="l">Ni</td><td>44.77</td><td>43.80</td><td>0.142</td><td>0.566</td><td>0.0</td><td>0.077</td></tr>
+<tr><td class="l">Zn</td><td>210.25</td><td>198.11</td><td>0.324</td><td>0.950</td><td>38.3</td><td>1.421</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tbl-wrap" style="font-family:system-ui,sans-serif;font-size:12.5px;color:#767676;margin-top:-2px">
+注：Pi 为单因子指数，按 GB 15618-2018 表 1 筛选值逐点计算，pH 分档与地类（水田/其他）逐样点取；超标率分母为 60，指 Pi &gt; 1 的样点占比；Igeo 以研究区实测背景值计算。</p>
+
+<figure>
+  <img src="figures/02_pi_by_element.png" alt="各元素均值单因子指数，虚线为筛选值 Pi=1">
+  <figcaption><b>图 1</b>　各元素均值单因子指数（虚线 = Pi = 1，即筛选值）。Cd 与 Cu 越过筛选线，是均值意义上达到或超过筛选值的两个元素。</figcaption>
+</figure>
+
+<p>Cd 的均值 Pi = 1.291，是唯一在<b>均值尺度</b>上明确超过筛选值的元素，且超标率 66.7% 为八种元素之最；Cu 均值 Pi 1.032 刚过线，超标率 46.7%。Pb 与 Zn 均值接近筛选值（0.979、0.950），但超标率分别达 55.0%、38.3%，说明部分点位受局部影响明显，均值掩盖了分布不均。</p>
+
+<p>按 GB 15618-2018 第 6.1–6.3 条判定地类：</p>
+
+<div class="tbl-wrap">
+<table class="three">
+<caption><b>表 2</b>　研究区农用地土壤环境质量类别（GB 15618-2018）</caption>
+<thead><tr><th class="l">类别</th><th>样点数</th><th>占比 (%)</th><th class="l">标准对应措施</th></tr></thead>
+<tbody>
+<tr><td class="l">优先保护类</td><td>8</td><td>13.3</td><td class="l">按现有用途利用，加强监测</td></tr>
+<tr><td class="l">安全利用类</td><td>52</td><td>86.7</td><td class="l">采取农艺调控、钝化等措施降低风险</td></tr>
+<tr><td class="l">严格管控类</td><td>0</td><td>0.0</td><td class="l">—</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3><span class="num">4.2</span>生态风险</h3>
+
+<figure>
+  <img src="figures/02_ri_hist.png" alt="综合潜在生态风险指数 RI 分布直方图">
+  <figcaption><b>图 2</b>　综合潜在生态风险指数 RI 的分布。全部样点 RI &gt; 300，即处于「较高」风险以上。</figcaption>
+</figure>
+
+<p>以 Hakanson（1980）分级（&lt;150 低、150–300 中等、300–600 较高、&gt;600 很高），RI 介于 486.2–1850.3，均值 943.0。<b>56 个样点属「很高」风险、4 个属「较高」风险</b>，无一落在中等及以下。风险由 Hg 与 Cd 主导：两者绝对含量不高，但毒性响应系数分别为 40 与 30，远高于 Zn（1）、Cr（2）——这是 RI 对 Hg 特别敏感的原因，也是这类评价必须用毒性系数而非仅用浓度的理由。</p>
+
+<div class="warn">
+<b>此处的解读边界</b>　RI 基于<b>全量</b>计算，未考虑化学形态与生物有效性，通常<b>高估</b>实际生态风险。写进论文时必须声明这一点，不能直接把 RI = 943 说成「生态风险极高、必须立即治理」。
+</div>
+
+<h3><span class="num">4.3</span>源解析：PCA / APCS-MLR / PMF</h3>
+
+<p>对 8 种元素做对数变换后提取主成分：<b>特征值 &gt; 1 的有 2 个</b>（5.494、1.569，累计解释方差 88.3%）。技能默认按设定使用 k = 3（因数据生成时设定 3 个已知源，用于验证还原能力）。</p>
+
+<div class="tbl-wrap">
+<table class="three">
+<caption><b>表 3</b>　主成分特征值与方差贡献</caption>
+<thead><tr><th>主成分</th><th>特征值</th><th>方差贡献 (%)</th><th>累计 (%)</th></tr></thead>
+<tbody>
+<tr><td>PC1</td><td><b>5.494</b></td><td>68.67</td><td>68.67</td></tr>
+<tr><td>PC2</td><td><b>1.569</b></td><td>19.62</td><td>88.29</td></tr>
+<tr><td>PC3</td><td>0.387</td><td>4.83</td><td>93.13</td></tr>
+<tr><td>PC4–PC8</td><td>—</td><td>6.87</td><td>100.00</td></tr>
+</tbody>
+</table>
+</div>
+
+<figure>
+  <img src="figures/03_pca_loadings_heatmap.png" alt="PCA 旋转后载荷热图">
+  <figcaption><b>图 3</b>　旋转后成分载荷热图。PC1 由 Hg、Pb、As 主导，PC2 由 Cd、Cu、Zn 主导，PC3 由 Ni、Cr 主导。</figcaption>
+</figure>
+
+<p>载荷结构清晰分成三组：PC1 高载荷为 Hg（−0.671）、Pb（−0.610）、As（−0.398）；PC2 为 Cd（−0.606）、Cu（−0.590）、Zn（−0.521）；PC3 为 Ni（0.774）、Cr（0.597）。<b>这三组元素组合与数据生成时设定的三个源谱在元素构成上一致</b>，但按技能的第 4 条硬性规则，此处只能命名为「因子 1（Hg-Pb-As 主导）」「因子 2（Cd-Cu-Zn 主导）」「因子 3（Ni-Cr 主导）」，不能直接断言为工业源、农业源、母质源——除非有本地企业清单、风向或同位素证据。</p>
+
+<figure>
+  <img src="figures/03_pmf_profiles.png" alt="PMF 三个因子的源谱">
+  <figcaption><b>图 4</b>　PMF 解出的 3 个因子源谱（各元素质量分数，单位化到和为 1）。Factor1 以 Pb 为主（0.743），Factor2 以 Zn-Cr 为主，Factor3 以 Zn-Cu 为主。</figcaption>
+</figure>
+
+<p><b>PMF 的定量检验是本项目最有价值的一步。</b>因为有真值，可以算出解出的因子谱与真实源谱的相关系数：</p>
+
+<div class="tbl-wrap">
+<table class="three">
+<caption><b>表 4</b>　PMF 源谱还原度验证（真值 ↔ 解出因子，Pearson r）</caption>
+<thead><tr><th class="l">真实源</th><th>匹配因子</th><th>相关系数 r</th><th>判定</th></tr></thead>
+<tbody>
+<tr><td class="l">S1 母质源</td><td>Factor2</td><td>0.8375</td><td class="sig">通过</td></tr>
+<tr><td class="l">S2 农业投入</td><td>Factor3</td><td>0.9993</td><td class="sig">通过</td></tr>
+<tr><td class="l">S3 工业交通</td><td>Factor1</td><td>0.8407</td><td class="sig">通过</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tbl-wrap" style="font-family:system-ui,sans-serif;font-size:12.5px;color:#767676;margin-top:-2px">
+注：判定标准为每个真实源均被还原且 r ≥ 0.8、一一对应无重复匹配。总体判定 PASS。</p>
+
+<div class="tbl-wrap">
+<table class="three">
+<caption><b>表 5</b>　PMF 模型诊断（Q/Q<sub>exp</sub> = 1.793，Q = 494.85，Q<sub>exp</sub> = 276）</caption>
+<thead><tr><th class="l">元素</th><th>R²</th><th>信噪比 S/N</th><th>评价</th></tr></thead>
+<tbody>
+<tr><td class="l">Cd</td><td>0.935</td><td>2.65</td><td>拟合优</td></tr>
+<tr><td class="l">Hg</td><td>0.916</td><td>2.78</td><td>拟合优</td></tr>
+<tr><td class="l">As</td><td>0.902</td><td>4.22</td><td>拟合优</td></tr>
+<tr><td class="l">Pb</td><td>0.880</td><td>3.01</td><td>拟合良</td></tr>
+<tr><td class="l">Cr</td><td>0.619</td><td>6.27</td><td>拟合一般</td></tr>
+<tr><td class="l">Cu</td><td>0.844</td><td>2.55</td><td>拟合良</td></tr>
+<tr><td class="l">Ni</td><td>0.804</td><td>7.03</td><td>拟合良</td></tr>
+<tr><td class="l">Zn</td><td>0.862</td><td>3.09</td><td>拟合良</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Q/Q<sub>exp</sub> = 1.79 略大于 1，说明不确定度设定略偏乐观但量级合理；各元素 R² 在 0.62–0.94 之间，<b>Cr 最低（0.619）</b>——这与技能文档中预判的情况一致：Cr 的变化主要由母质决定、与其余元素共线，受体模型难以把它单独分离干净。</p>
+
+<figure>
+  <img src="figures/03_apcs_mlr_contribution.png" alt="APCS-MLR 各元素因子贡献率">
+  <figcaption><b>图 5</b>　APCS-MLR 解出的各元素因子贡献率。注意出现大幅负值，表明该模型在本数据集上不适定，不能直接采信。</figcaption>
+</figure>
+
+<div class="warn">
+<b>APCS-MLR 结果不可用，如实记录</b>　本次 APCS-MLR 出现严重负贡献（如 Cd 的 APCS2 为 −420.5%、Hg 的 APCS1 为 −260.0%）。贡献率为负在物理上无意义，根因是三种源的元素谱高度共线（如 Cd-Cu 相关 0.95、Hg-Pb 相关 0.94），多元线性回归系数不稳定。技术判断：<b>本数据集应以 PMF 结果为准，APCS-MLR 仅作为失败对照记录在案</b>，不做「两种方法互相验证」的表述。技能文档也明确指出两者数值本就不会完全一致，差异本身即不确定性的一部分。
+</div>
+
+<h3><span class="num">4.4</span>空间格局</h3>
+
+<figure>
+  <img src="figures/04_spatial_bubble.png" alt="元素含量空间气泡图">
+  <figcaption><b>图 6</b>　采样点元素含量空间气泡图。气泡大小与颜色深浅表示含量高低。</figcaption>
+</figure>
+
+<p>以 KNN（k = 4）构建邻接权重矩阵，计算全局 Moran's I：</p>
+
+<div class="tbl-wrap">
+<table class="three">
+<caption><b>表 6</b>　各元素全局 Moran's I（KNN k = 4，999 次随机置换）</caption>
+<thead><tr><th class="l">元素</th><th>Moran's I</th><th>期望值 E(I)</th><th>P 值</th><th>判定</th></tr></thead>
+<tbody>
+<tr><td class="l">Pb</td><td>0.1726</td><td>−0.0169</td><td>0.0124</td><td class="sig">显著正相关</td></tr>
+<tr><td class="l">Cd</td><td>0.1481</td><td>−0.0169</td><td>0.0243</td><td class="sig">显著正相关</td></tr>
+<tr><td class="l">As</td><td>0.1403</td><td>−0.0169</td><td>0.0313</td><td class="sig">显著正相关</td></tr>
+<tr><td class="l">Cr</td><td>0.1345</td><td>−0.0169</td><td>0.0370</td><td class="sig">显著正相关</td></tr>
+<tr><td class="l">Hg</td><td>0.1180</td><td>−0.0169</td><td>0.0547</td><td class="ns">边缘，不显著</td></tr>
+<tr><td class="l">Cu</td><td>0.0747</td><td>−0.0169</td><td>0.1372</td><td class="ns">不显著</td></tr>
+<tr><td class="l">Zn</td><td>0.0432</td><td>−0.0169</td><td>0.2374</td><td class="ns">不显著</td></tr>
+<tr><td class="l">Ni</td><td>0.0040</td><td>−0.0169</td><td>0.4016</td><td class="ns">不显著</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Pb、Cd、As、Cr 的 Moran's I 均显著为正（P &lt; 0.05），表明这些元素在采样尺度上<b>存在成片分布</b>而非随机散布；Cu、Zn、Ni 不显著，其中 Ni 的 I 仅 0.004，接近完全随机。这一结果与源解析可以互相对照：显著的 Pb、Cd、As、Cr 恰是因子 1、因子 2 的主导元素，说明其来源带有空间结构性；而 Ni 虽在因子 3 中载荷最高，空间上却不成片，提示其受母质控制、局部差异大。</p>
+
+<div class="note">
+<b>半变异函数为何缺席</b>　技能设计里阶段 4 可选 gstat + sp 做半变异函数拟合，以给出变程（range）。本次运行 gstat 在 UCRT 环境下加载时报 mingw relocation 错误，技能按设计跳过该项并给出提示，因此<b>没有变程数据</b>，空间结论只能停留在「是否成片」，不能给出「热点影响半径约多少米」。这一局限已在第 7 节声明。
+</div>
+
+<h3><span class="num">4.5</span>修复效果</h3>
+
+<div class="tbl-wrap">
+<table class="three">
+<caption><b>表 7</b>　钝化处理对土壤有效态与籽粒重金属的影响（n = 4）</caption>
+<thead><tr><th class="l">处理</th><th>有效态降幅 (%)</th><th>籽粒降幅 (%)</th><th>重复数 n</th><th>与 CK 比较 P 值</th></tr></thead>
+<tbody>
+<tr><td class="l">石灰 Lime</td><td><b>35.66</b></td><td><b>31.48</b></td><td>4</td><td class="sig">&lt; 0.001</td></tr>
+<tr><td class="l">生物炭 Biochar</td><td>21.62</td><td>14.37</td><td>4</td><td class="sig">0.002</td></tr>
+<tr><td class="l">对照 CK</td><td>5.45</td><td>1.47</td><td>4</td><td class="ns">—</td></tr>
+</tbody>
+</table>
+</div>
+
+<figure>
+  <img src="figures/05_remediation_effect.png" alt="不同处理下有效态与籽粒降幅对比">
+  <figcaption><b>图 7</b>　各处理有效态与籽粒降幅对比。石灰的降幅最高，且远高于对照的自然波动。</figcaption>
+</figure>
+
+<p>石灰使土壤有效态下降 35.66%、籽粒下降 31.48%；同期对照仅下降 5.45% 与 1.47%。<b>扣除对照的自然波动后，石灰的净效果约为 30.2 与 30.0 个百分点</b>，与对照差异显著（Welch t 检验 P = 3.99×10⁻⁵，n = 4）。生物炭降幅 21.62% / 14.37%，优于对照但弱于石灰（P = 0.002）。</p>
+
+<p>按技能第 6 条硬性规则，此处必须声明：<b>每组仅 4 个重复，Welch t 检验只能作为参考</b>，正式推断应使用线性混合模型；且未提供生物量数据，无法判断钝化是否影响产量——而产量影响恰恰是钝化剂能否落地的关键。</p>
+
+<h2><span class="num">5</span>结论</h2>
+
+<ol class="concl">
+  <li><b>污染程度</b>：Cd 是均值尺度上唯一明确超过 GB 15618-2018 筛选值的元素（Pi = 1.291，超标率 66.7%），Cu 刚过线（1.032，46.7%）；Pb、Zn 均值接近筛选值但超标率达 55.0%、38.3%，局部影响明显。Cr、Ni 全部达标。</li>
+  <li><b>类别</b>：86.7% 样点属安全利用类、13.3% 属优先保护类，无严格管控类。按标准 6.4 条，此为<b>风险筛查结果</b>，正式类别划定需结合农产品协同监测。</li>
+  <li><b>生态风险</b>：RI 均值 943.0（486.2–1850.3），全部样点在「较高」以上，56 个达「很高」。风险由 Hg 与 Cd 主导，系其毒性响应系数高所致。该结论基于全量，可能高估。</li>
+  <li><b>来源</b>：PCA 的特征值 &gt; 1 主成分有 2 个（累计 88.3%）；按 3 因子解，PMF 成功还原 3 个已知源谱（r = 0.84 / 0.999 / 0.84，一一对应，PASS），Q/Q<sub>exp</sub> = 1.79，元素 R² 0.62–0.94。APCS-MLR 因共线性出现负贡献，本次不采信。</li>
+  <li><b>空间</b>：Pb、Cd、As、Cr 呈显著正空间自相关（P &lt; 0.05），存在成片分布；Cu、Zn、Ni 不显著。受 gstat 缺失影响，未能给出变程。</li>
+  <li><b>修复</b>：石灰效果最佳（有效态 −35.7%、籽粒 −31.5%），显著优于对照（P &lt; 0.001）；生物炭次之（−21.6% / −14.4%，P = 0.002）。均为 4 重复，结论强度有限。</li>
+</ol>
+
+<h2><span class="num">6</span>怎样换成真实数据</h2>
+
+<p>整套流程与代码无需改动，只替换三个输入文件即可：</p>
+
+<div class="tbl-wrap">
+<table class="three">
+<caption><b>表 8</b>　输入文件格式要求</caption>
+<thead><tr><th class="l">文件</th><th class="l">必需字段</th><th class="l">要点</th></tr></thead>
+<tbody>
+<tr><td class="l">soil.csv</td><td class="l">sample_id + 元素列</td><td class="l">列名须为 Cd/Hg/As/Pb/Cr/Cu/Ni/Zn 的子集，单位 mg/kg</td></tr>
+<tr><td class="l">meta.csv</td><td class="l">sample_id、pH、land_type</td><td class="l">land_type 取「水田/其他/果园」；可选 x/y（米）用于空间分析</td></tr>
+<tr><td class="l">background.csv</td><td class="l">element、background</td><td class="l"><b>必须是研究区实测背景值</b>，不是全国均值</td></tr>
+</tbody>
+</table>
+</div>
+
+<pre>Rscript scripts/run_workflow.R --stage all \
+  --soil 你的soil.csv --meta 你的meta.csv --bg 你的background.csv \
+  --outdir results --factors 3</pre>
+
+<h2><span class="num">7</span>局限性与必须声明的限制</h2>
+
+<ol class="concl">
+  <li><b>数据为模拟值，非实测</b>。全文结论只对该数据集成立。选它的目的是验证方法能否还原已知源，而非描述任何真实地块。</li>
+  <li><b>类别划分的边界</b>：依 GB 15618-2018 第 6.1–6.3 条由土壤浓度判定；按 6.4 条，正式类别需结合农产品协同监测，本文为风险筛查结果。</li>
+  <li><b>背景值敏感性</b>：Igeo 与 RI 对背景值高度敏感。本文用模拟数据设定的背景值，真实研究中须用研究区或邻近区域实测值并注明来源年份。</li>
+  <li><b>受体模型的不确定性</b>：PMF 存在因子旋转与尺度不确定；APCS-MLR 在本数据集上因共线性失效，已如实记录而非掩饰。两种方法结果未做「互相验证」表述。</li>
+  <li><b>总量 ≠ 有效态</b>：生态风险评价基于全量，未考虑化学形态与生物有效性，可能高估实际风险。</li>
+  <li><b>空间分析的尺度限制</b>：Moran's I 只反映采样尺度上的格局，不能外推到未采样区域；因 gstat 不可用，未拟合半变异函数，故无变程数据。</li>
+  <li><b>修复效果的尺度</b>：每组仅 4 个重复、单一季次，未覆盖多年累积效应与钝化剂老化；缺生物量数据，未能判断产量影响。</li>
+  <li><b>单一介质的局限</b>：只用土壤数据推断来源，缺大气沉降通量、灌溉水与肥料投入的实测输入，因此因子命名只能停留在元素组合层面。</li>
+</ol>
+
+<h2><span class="num">8</span>文件清单</h2>
+
+<div class="tbl-wrap">
+<table class="three">
+<caption><b>表 9</b>　项目文件与用途</caption>
+<thead><tr><th class="l">路径</th><th class="l">内容</th></tr></thead>
+<tbody>
+<tr><td class="l">skills/NB-skill/SKILL.md</td><td class="l">技能定义：触发场景、五阶段、6 条硬性规则、验收清单、已知坑</td></tr>
+<tr><td class="l">skills/NB-skill/references/</td><td class="l">标准条文摘录、API 实测签名、代码配方、结论模板、公式出处</td></tr>
+<tr><td class="l">skills/NB-skill/scripts/</td><td class="l">环境自检、模拟数据生成、全流程执行器、还原度验证</td></tr>
+<tr><td class="l">skills/NB-skill/results/tables/</td><td class="l">17 张结果表（本次运行产出）</td></tr>
+<tr><td class="l">skills/NB-skill/results/figures/</td><td class="l">8 张图（PDF 原始矢量图）</td></tr>
+<tr><td class="l">analysis/figures/、analysis/tables/</td><td class="l">本页所用的 PNG 图与结果表副本</td></tr>
+</tbody>
+</table>
+</div>
+
+<footer>
+  <p>本页由 NB-skill v1.0.0 的分析结果整理生成。技能定义与全部源码见 <a href="https://github.com/zyk123456-NB/my-github-site/tree/main/skills/NB-skill">skills/NB-skill</a>。</p>
+  <p>数据性质：模拟数据集（60 样本 × 8 元素 × 3 已知源，含 8% 乘性噪声），用于方法验证，非实测监测数据。</p>
+  <p>运行环境：R 4.5.3 · ggplot2 4.0.5 · nnls 1.6 · spdep 1.4.2 &nbsp;|&nbsp; 2026-12-14</p>
+</footer>
+
+</div>
+</body>
+</html>

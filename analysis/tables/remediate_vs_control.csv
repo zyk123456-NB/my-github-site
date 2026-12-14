@@ -1,0 +1,3 @@
+"treatment","control","mean_drop_treat","mean_drop_control","p_value","n"
+"Lime","CK",35.66,5.45,3.994e-05,4
+"Biochar","CK",21.62,5.45,0.001819,4

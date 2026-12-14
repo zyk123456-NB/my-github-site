@@ -2,11 +2,19 @@
 
 个人站点与可复用工具集。根目录 `index.html` 为 GitHub Pages 首页。
 
+## analysis/ — AI4S 数据分析与可视化项目
+
+**农用地土壤重金属污染溯源与生态风险评价**：以自建 SKILL `NB-skill` 驱动，完成「预处理 → 污染与生态风险评价 → 源解析（PCA / APCS-MLR / PMF）→ 空间格局 → 修复效果」五阶段分析，产出 17 张结果表、8 张图与完整调用记录。
+
+- 在线报告：<https://zyk123456-NB.github.io/my-github-site/analysis/>
+- 调用记录：[`records/2026-12-14/nb-skill-run.md`](records/2026-12-14/nb-skill-run.md)
+- 数据性质：NB-skill 内置模拟数据集（60 样本 × 8 元素 × 3 已知源），用于方法验证，非实测数据
+
 ## records/
 
 工作过程存档，按日期分目录。
 
-- [`records/2026-12-14/`](records/2026-12-14/) — 16S 文献清单 + microeco 技能建设全过程 + R 4.6.1 冒烟测试结果（含会话记录）
+- [`records/2026-12-14/`](records/2026-12-14/) — 16S 文献清单 + microeco 技能建设全过程 + R 4.6.1 冒烟测试结果（含会话记录）；NB-skill 全流程调用记录
 
 ## skills/NB-skill
 
