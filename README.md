@@ -2,6 +2,12 @@
 
 个人站点与可复用工具集。根目录 `index.html` 为 GitHub Pages 首页。
 
+## records/
+
+工作过程存档，按日期分目录。
+
+- [`records/2026-12-14/`](records/2026-12-14/) — 16S 文献清单 + microeco 技能建设全过程 + R 4.6.1 冒烟测试结果（含会话记录）
+
 ## skills/microeco-amplicon-analysis
 
 16S/ITS 扩增子测序数据分析技能（WorkBuddy 用户级 skill），以 microeco 官方教程为唯一依据，覆盖「建库 → 预处理/归一化 → 探索与可视化 → 统计检验与建模 → 结论」完整流程。
